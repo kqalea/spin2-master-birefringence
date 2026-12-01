@@ -1,0 +1,21 @@
+# Build products
+/spin2_master_birefringence
+*.o
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+paper/figs/*.png
+
+# Lean build directory
+formal/.lake/
+
+# Data (never committed — download from the Planck Legacy Archive)
+data/
+*.fits
+
+# OS noise
+.DS_Store

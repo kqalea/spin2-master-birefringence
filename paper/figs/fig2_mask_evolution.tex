@@ -1,0 +1,43 @@
+\documentclass[tikz,border=6pt,11pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns}
+\usepgfplotslibrary{fillbetween}
+\definecolor{cPR4}{RGB}{198,40,40}
+\definecolor{cPR3}{RGB}{25,80,160}
+\definecolor{cLit}{RGB}{95,95,95}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=15.5cm, height=11cm,
+  xlabel={effective sky fraction $f_{\mathrm{eff}}$},
+  ylabel={$\beta_{\mathrm{CMB}}$ [deg]},
+  xmin=0.56, xmax=1.00, ymin=-1.55, ymax=0.90,
+  grid=major, grid style={black!10},
+  legend style={at={(0.5,-0.20)},anchor=north,legend columns=2,
+    font=\footnotesize,draw=black!25,fill=white,fill opacity=0.95,text opacity=1},
+  tick label style={font=\footnotesize}, label style={font=\small},
+]
+\addplot[name path=A,draw=none,forget plot] coordinates {(0.56,0.19)(1.00,0.19)};
+\addplot[name path=B,draw=none,forget plot] coordinates {(0.56,0.41)(1.00,0.41)};
+\addplot[name path=C,draw=none,forget plot] coordinates {(0.56,0.25)(1.00,0.25)};
+\addplot[name path=D,draw=none,forget plot] coordinates {(0.56,0.47)(1.00,0.47)};
+\addplot[cLit!20] fill between[of=A and B];
+\addlegendentry{DP22, no dust ($+0.30\pm0.11$)};
+\addplot[cLit!45,pattern=north east lines,pattern color=cLit!80] fill between[of=C and D];
+\addlegendentry{DP22, with dust ($+0.36\pm0.11$)};
+\addplot[cPR4,mark=*,mark size=2.8pt,line width=1.0pt,error bars/.cd,y dir=both,y explicit]
+  coordinates {(0.898,+0.371)+-(0,0.166) (0.793,-0.741)+-(0,0.223) (0.635,-0.352)+-(0,0.331) (0.611,+0.273)+-(0,0.299)};
+\addlegendentry{PR4, no dust};
+\addplot[cPR4,mark=square*,mark size=2.6pt,line width=1.0pt,dashed,error bars/.cd,y dir=both,y explicit]
+  coordinates {(0.908,+0.374)+-(0,0.167) (0.803,-0.260)+-(0,0.285) (0.645,-0.135)+-(0,0.401) (0.621,+0.287)+-(0,0.299)};
+\addlegendentry{PR4, dust model $D_1$};
+\addplot[cPR3,mark=triangle*,mark size=3.2pt,line width=1.0pt,error bars/.cd,y dir=both,y explicit]
+  coordinates {(0.898,-0.153)+-(0,0.204) (0.793,-1.163)+-(0,0.269) (0.635,-0.682)+-(0,0.396) (0.611,-0.239)+-(0,0.359)};
+\addlegendentry{PR3, no dust};
+\addplot[cPR3,mark=diamond*,mark size=2.8pt,line width=1.0pt,dashed,error bars/.cd,y dir=both,y explicit]
+  coordinates {(0.908,-0.193)+-(0,0.210) (0.803,-0.830)+-(0,0.349) (0.645,-0.758)+-(0,0.444) (0.621,-0.239)+-(0,0.359)};
+\addlegendentry{PR3, dust model $D_1$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt,11pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cPR4}{RGB}{198,40,40}
+\definecolor{cPR3}{RGB}{25,80,160}
+\definecolor{cLit}{RGB}{95,95,95}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=15.5cm, height=9.5cm,
+  ylabel={$\beta_{\mathrm{CMB}}$ [deg]},
+  xlabel={excluded frequency channel (leave-one-band-out)},
+  xtick={1,2,3,4}, xticklabels={100\,GHz, 143\,GHz, 217\,GHz, 353\,GHz},
+  xmin=0.55, xmax=4.45, ymin=-1.45, ymax=0.70,
+  grid=major, grid style={black!10},
+  legend style={at={(0.5,-0.20)},anchor=north,legend columns=3,
+    font=\footnotesize,draw=black!25,fill=white,fill opacity=0.95,text opacity=1},
+  tick label style={font=\footnotesize}, label style={font=\small},
+]
+\addplot[cPR4,mark=*,mark size=3.0pt,line width=1.1pt,error bars/.cd,y dir=both,y explicit]
+  coordinates {(0.900,+0.327)+-(0,0.178) (1.900,+0.372)+-(0,0.192) (2.900,+0.085)+-(0,0.278) (3.900,-0.683)+-(0,0.376)};
+\addlegendentry{This work, PR4};
+\addplot[cPR3,mark=triangle*,mark size=3.4pt,line width=1.1pt,dashed,error bars/.cd,y dir=both,y explicit]
+  coordinates {(1.000,-0.016)+-(0,0.221) (2.000,+0.001)+-(0,0.240) (3.000,-1.060)+-(0,0.335) (4.000,-1.039)+-(0,0.456)};
+\addlegendentry{This work, PR3};
+\addplot[cLit,mark=o,mark size=2.4pt,line width=0.8pt,dotted,error bars/.cd,y dir=both,y explicit]
+  coordinates {(1.100,+0.340)+-(0,0.120) (2.100,+0.380)+-(0,0.120) (3.100,+0.270)+-(0,0.130) (4.100,+0.080)+-(0,0.210)};
+\addlegendentry{DP22};
+\addplot[black!55,line width=0.6pt,dash pattern=on 3pt off 3pt,forget plot] coordinates {(0.55,0)(4.45,0)};
+\end{axis}
+\end{tikzpicture}
+\end{document}
