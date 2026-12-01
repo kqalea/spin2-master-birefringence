@@ -2,13 +2,17 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24704950.svg)](https://doi.org/10.5281/zenodo.24704950)
 
-**A single-file, zero-dependency analysis of cosmic birefringence that resolves the
-foreground/instrumental degeneracy with a spin-2 MASTER estimator.**
+**A single-file, zero-dependency pipeline for cosmic birefringence, used here to
+quantify — not resolve — the foreground and instrumental-anchoring systematics that
+dominate the Planck β<sub>CMB</sub> measurement.**
 
 This repository contains everything needed to reproduce the results of:
 
-> *Spin-2 MASTER birefringence: foreground-free β from Planck PR4 and PR3*
-> (submitted to JCAP / RASTI; arXiv link to follow)
+> *Independent Zero-Dependency Spin-2 MASTER Pipeline for Cosmic Birefringence in
+> Planck PR4 and PR3: Inhomogeneous-Noise Covariance, Closed-Loop Validation, and
+> Foreground-Anchoring Systematics*
+>
+> (in preparation; arXiv link to follow)
 
 ---
 
@@ -62,11 +66,21 @@ paper, are in [REPRODUCE.md](REPRODUCE.md).**
 
 | Quantity | Value |
 |---|---|
-| β<sub>CMB</sub> (MASTER, 12 cross-spectra) | **+0.371° ± 0.166°** |
-| β(α = 0) (degeneracy-free) | **+0.277° ± 0.040°** |
-| Δβ<sub>CMB</sub> (PR3 → PR4) | +0.521° (2.5–3.3σ) |
+| **β<sub>CMB</sub>** (MASTER, unified D₁[ℓ≤510]) | **+0.366° ± 0.168° (stat.) ± 0.610° (syst.)** |
+| **Significance from zero** | **0.58σ** — *not a detection* |
+| β(α = 0) (degeneracy-free) | +0.247° ± 0.041° |
+| Δβ<sub>CMB</sub> (PR3 → PR4, identical masks) | +0.548° (2.8–3.5σ) |
+| Δβ(α = 0) (same masks) | +0.030° (0.60σ) |
 | χ²/dof, eight mask combinations | 0.936–1.076 (all < 1.5σ) |
 | MC calibration of ⟨χ²/dof⟩ | 0.995–1.005 (N = 200) |
+
+**What this paper does and does not claim.** It does **not** report a detection of
+cosmic birefringence: after a single, empirically anchored foreground budget the
+signal is 0.58σ from zero. What it does report is a **methodology** (exact MASTER
+covariance propagation, exact inhomogeneous-noise calibration) and an **audit**:
+with bit-identical masks and dust templates, the PR3→PR4 shift in β is 0.55°, while
+the α-free combination moves by only 0.03°. The PR3–PR4 difference is therefore
+almost entirely a foreground-anchoring effect, not a new measurement.
 
 ---
 

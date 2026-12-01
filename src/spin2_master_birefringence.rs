@@ -2,10 +2,10 @@
 //! Spin-2 MASTER cosmic birefringence: Planck PR4/PR3 (NPIPE) exact MASTER engine
 //! ============================================================================
 //! 全零外部依賴單檔 Rust，開箱即編、無須外部遮罩檔：
-//!   rustc -O e8_phase3_6_2_pr4_birefringence.rs -o e8_phase3_6_2
+//!   rustc -O spin2_master_birefringence.rs -o spin2_master_birefringence
 //!
 //! 實戰執行範例（Planck PR4 ringhalf 四頻段）：
-//!   ./e8_phase3_6_2 \
+//!   ./spin2_master_birefringence \
 //!     --band 100GHz:9.66:data/HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-2.fits \
 //!     --band 143GHz:7.22:data/HFI_SkyMap_143-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_143-BPassCorrected_2048_R4.00_full-ringhalf-2.fits \
 //!     --band 217GHz:4.90:data/HFI_SkyMap_217-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_217-BPassCorrected_2048_R4.00_full-ringhalf-2.fits \
@@ -14,8 +14,8 @@
 //!     --nside 1024 --lmax 1490
 //!
 //! 端對端四頻段蒙地卡羅偏差、覆蓋率與 PR3/PR4 相關係數驗證模式（v2 新增）：
-//!   ./e8_phase3_6_2 --planck-theory data/COM_PowerSpect_...txt --mc-sim 100 --mc-nside 512 --mc-lmax 730
-//!   ./e8_phase3_6_2 --planck-theory data/COM_PowerSpect_...txt --mc-sim 100 --mc-nside 1024 --mc-lmax 1490
+//!   ./spin2_master_birefringence --planck-theory data/COM_PowerSpect_...txt --mc-sim 100 --mc-nside 512 --mc-lmax 730
+//!   ./spin2_master_birefringence --planck-theory data/COM_PowerSpect_...txt --mc-sim 100 --mc-nside 1024 --mc-lmax 1490
 //!
 //! v2 核心審稿升級（對齊同行審計回饋）：
 //!   1. 精確 Spin-2 MASTER 模態耦合反捲積（M^+, M^-）：以 Schulten–Gordon 精確 Wigner-3j 遞推
@@ -3121,7 +3121,7 @@ fn run_module2_real_planck_pr4(
                     wb_den[wb] += 1.0 / (dl_fac * dl_fac * v_rho);
                 }
                 println!("  [功率譜空間直測 Delta C_b^EB (143x217 GHz, PR4-PR3, {} bins)]", nb_eb);
-                println!("    72-bin chi2/dof = {:.3} (獨立) / {:.3} (含 rho=0.455)", chi2_ind / nb_eb as f64, chi2_rho / nb_eb as f64);
+                println!("    72-bin chi2/dof = {:.3} (獨立) / {:.3} (含實測逐寬箱 rho=[{:.3},{:.3},{:.3},{:.3}])", chi2_ind / nb_eb as f64, chi2_rho / nb_eb as f64, eb_rho_wb[0], eb_rho_wb[1], eb_rho_wb[2], eb_rho_wb[3]);
                 let wb_lbl = ["51-130", "131-210", "211-510", "511-1490"];
                 for k in 0..4 {
                     let mean_d = wb_num[k] / wb_den[k].max(1e-30);
@@ -3993,8 +3993,11 @@ fn main() {
     let mut save_eb_path: Option<String> = None;
     let mut compare_eb_path: Option<String> = None;
     let mut mc_dust_amp = 0.0_f64;
+    let mut self_test = false;
     let mut eb_rho_wb: [f64; 4] = [0.55, 0.55, 0.55, 0.40];
 
+    // 先處理無參數旗標（避免被 i+1 < args.len() 的條件吃掉）
+    if args.iter().any(|a| a == "--self-test") { self_test = true; }
     let mut i = 1usize;
     while i + 1 < args.len() {
         match args[i].as_str() {
@@ -4014,6 +4017,7 @@ fn main() {
             "--save-eb" => { save_eb_path = Some(args[i + 1].clone()); i += 2; }
             "--compare-eb" => { compare_eb_path = Some(args[i + 1].clone()); i += 2; }
             "--mc-dust-amp" => { mc_dust_amp = args[i + 1].parse().unwrap_or(0.0); i += 2; }
+            "--self-test" => { self_test = true; i += 1; }
             "--eb-rho" => {
                 let vs: Vec<f64> = args[i + 1].split(',').filter_map(|x| x.parse().ok()).collect();
                 for k in 0..4.min(vs.len()) { eb_rho_wb[k] = vs[k]; }
@@ -4021,6 +4025,19 @@ fn main() {
             }
             _ => { i += 1; }
         }
+    }
+    // --self-test：只跑內建 assertion gate 與盲目重建測試，不讀任何資料
+    if self_test {
+        let t0 = Instant::now();
+        println!("Spin-2 MASTER engine -- built-in self test\n");
+        println!("  [1/2] HEALPix ring<->nest bijection, Wigner-3j orthogonality,");
+        println!("        MASTER W_L closure, and the blind EB reconstruction test...");
+        // Built-in gates: HEALPix bijection, Wigner orthogonality, MASTER W_L, blind EB.
+        // (The detailed per-line output below is in Chinese; see REPRODUCE.md §4.)
+        run_module1_master_synthetic_validation();
+        println!("\n  [2/2] All built-in gates passed.");
+        println!("\nSELF TEST PASSED in {:.3} s", t0.elapsed().as_secs_f64());
+        std::process::exit(0);
     }
     assert!(nside_work.is_power_of_two() && nside_work >= 64);
     let max_safe = (3 * nside_work) / 2;
@@ -4049,6 +4066,6 @@ fn main() {
     }
 
     println!("==========================================================================================");
-    println!("Phase 3.6.2 v5 執行完畢，總耗時：{:.2} s", t_total.elapsed().as_secs_f64());
+    println!("spin2_master_birefringence -- finished，總耗時：{:.2} s", t_total.elapsed().as_secs_f64());
     println!("==========================================================================================");
 }

@@ -69,7 +69,7 @@ rustc -O src/spin2_master_birefringence.rs -o spin2_master_birefringence
   --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt \
   --save-masks data/masks --save-eb data/masks/pr4_eb_143x217.txt \
   --nside 1024 --lmax 1490 \
-  > logs/pr4.log 2>&1
+  > logs/pr4_v5.log 2>&1
 ```
 
 Writes the four masks plus `d353.bin` (100 MB each) into `data/masks/`,
@@ -87,7 +87,7 @@ and the 143x217 GHz EB spectrum (72 bins).
   --load-masks data/masks --load-d353 data/masks/d353.bin \
   --compare-eb data/masks/pr4_eb_143x217.txt --eb-rho 0.6706,0.5629,0.4152,0.2539 \
   --nside 1024 --lmax 1490 \
-  > logs/pr3_fixedmask.log 2>&1
+  > logs/pr3_v5_fixedmask.log 2>&1
 ```
 
 ### Run 3 — Monte Carlo calibration, N = 200 (~2.2 h)
@@ -97,7 +97,7 @@ and the 143x217 GHz EB spectrum (72 bins).
   --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt \
   --load-masks data/masks \
   --mc-sim 200 --mc-nside 512 --mc-lmax 730 \
-  > logs/mc200.log 2>&1
+  > logs/mc200_v4.log 2>&1
 ```
 
 ### Run 4 — Closed-loop dust-EB injection and recovery (~50 min)
@@ -107,7 +107,7 @@ and the 143x217 GHz EB spectrum (72 bins).
   --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt \
   --load-masks data/masks \
   --mc-sim 20 --mc-nside 1024 --mc-lmax 1490 --mc-dust-amp 3.0 \
-  > logs/mc_dust.log 2>&1
+  > logs/mc_dust_v4.log 2>&1
 ```
 
 **Total runtime: about 3.5 h on a single 8-core machine.**
@@ -119,22 +119,22 @@ and the 143x217 GHz EB spectrum (72 bins).
 **Note:** the run logs were produced during development and some progress lines are
 in Chinese. The search strings below are quoted verbatim so that `grep` finds them.
 
-| Quantity in the paper | Log | Search for |
-|---|---|---|
-| β_CMB = +0.371 ± 0.166 | `pr4.log` | `M1:` and `MASTER      (12跨)` |
-| β(α=0) = +0.277 ± 0.040 | same | the `β(α=0)` column on that row |
-| χ²/dof, eight combinations | `pr4.log`, `pr3_fixedmask.log` | `MASTER 自檢` and `M1:`–`M4:` |
-| CV² per mask | same | `非均勻雜訊修正 CV²` |
-| D1 16-spectrum | `pr4.log` | `D1 16谱对照` |
-| Dust cut-off scan | `pr4.log` | `D1 截断扫描` |
-| Full-analysis ℓ ≤ 510 | `pr4.log` | `全分析截断` |
-| Δβ_CMB = +0.521 | `pr4.log` minus `pr3_fixedmask.log` | the `M1:` rows |
-| ΔC_b^EB per wide bin | `pr3_fixedmask.log` | `Delta D^EB` |
-| ⟨χ²/dof⟩ = 0.995–1.005 | `mc200.log` | table 3A |
-| ρ(β_CMB) = 0.5923 | `mc200.log` | `rho(beta_CMB)` |
-| Drop-353 / Drop-217 scatters | `mc200.log` | `Drop 353` / `Drop 217` |
-| ρ(ΔC_b^EB) per wide bin | `mc_ebrho.log` | `143x217` |
-| A_dust recovery | `mc_dust.log` | `尘埃及振幅` |
+| Quantity in the paper | Value | Log | Search for |
+|---|---|---|---|
+| β_CMB, unified D₁[ℓ≤510] | **+0.366 ± 0.168 (stat) ± 0.610 (syst)** = 0.58σ | `pr4_v5.log` | `MASTER+D1   (12跨)` on the `M1:` row |
+| β(α = 0) | +0.247 ± 0.041 | `pr4_v5.log` | the `β(α=0)` column of that row |
+| χ²/dof, eight combinations | 0.936–1.076 | `pr4_v5.log`, `pr3_v5_fixedmask.log` | `MASTER 自檢` and `M1:`–`M4:` |
+| CV² per mask (8 values) | 0.126–0.235 | same | `非均勻雜訊修正 CV²` |
+| D₁ 16-spectrum cross-check | +0.260 ± 0.143 (ℓ ≤ 510) | `pr4_v5.log` | `D1 16谱对照` |
+| Dust cut-off scan (5 values) | M1 stable, M3 swings 1.1° | `pr4_v5.log` | `D1 截断扫描` |
+| Full-analysis ℓ ≤ 510 | M1 shifts −0.075° | `pr4_v5.log` | `全分析截断` |
+| Δβ_CMB (PR3 → PR4) | +0.548 | `pr4_v5.log` − `pr3_v5_fixedmask.log` | the `M1:` rows |
+| ΔC_b^EB per wide bin | all within ±1.34σ | `pr3_v5_fixedmask.log` | `Delta D^EB` |
+| ⟨χ²/dof⟩ | 0.995–1.005 | `mc200_v4.log` | table 3A |
+| ρ(β_CMB) | 0.5923 [0.4942, 0.6755] | `mc200_v4.log` | `rho(beta_CMB)` |
+| Drop-353 / Drop-217 scatters | 0.95× / 1.07× nested | `mc200_v4.log` | `Drop 353` / `Drop 217` |
+| ρ(ΔC_b^EB) per wide bin | 0.671 / 0.563 / 0.415 / 0.254 | `mc_ebrho_v5.log` | `143x217` |
+| A_dust recovery | +2.39 / +2.78 / +2.75 (injected +3.00) | `mc_dust_v4.log` | `尘埃及振幅` |
 
 ---
 

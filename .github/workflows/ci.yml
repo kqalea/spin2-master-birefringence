@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build (single file, no crates)
+        run: rustc -O src/spin2_master_birefringence.rs -o spin2_master_birefringence
+
+      - name: Built-in gates (HEALPix bijection, Wigner-3j, MASTER W_L, blind EB)
+        run: ./spin2_master_birefringence --self-test
+
+      - name: Check that the engine has no external dependencies
+        run: |
+          if grep -qE '^\s*(extern crate|use [a-z_]+::)' src/spin2_master_birefringence.rs; then
+            echo "External crate import found"; exit 1
+          fi
+          echo "No external crates."
+
+  build-paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: paper/paper_1.tex
+
+      - name: Check for LaTeX errors
+        run: |
+          test -f paper/paper_1.pdf && echo "PDF built"
