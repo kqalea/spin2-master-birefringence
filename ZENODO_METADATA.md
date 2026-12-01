@@ -33,7 +33,7 @@ Remove the bare `kqalea` creator entry.
 ## Keywords
 
 ```
-cosmic microwave background; cosmic birefringence; Planck PR4; NPIPE; spin-2 MASTER; spherical harmonics; foreground systematics; reproducibility; Rust; Lean 4
+cosmic microwave background, cosmic birefringence, Planck PR4, NPIPE, spin-2 MASTER, spherical harmonics, foreground systematics, reproducibility, Rust, Lean 4
 ```
 
 ## Description — plain text, no HTML, no Markdown
