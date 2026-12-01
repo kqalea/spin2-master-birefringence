@@ -10,7 +10,7 @@
 
 ---
 
-## Key Results (`v5` / Release `v1.1.1`)
+## Key Results (`v5` / Release `v1.1.2`)
 
 All numbers below are directly traceable to the archived execution logs in [`logs/`](logs/) (see [`REPRODUCE.md`](REPRODUCE.md) for the exact log-to-table index).
 
@@ -81,7 +81,7 @@ spin2-master-birefringence/
   title        = {Independent Zero-Dependency Spin-2 MASTER Pipeline for Cosmic
                   Birefringence in Planck PR4 and PR3},
   year         = {2026},
-  version      = {v1.1.1},
+  version      = {v1.1.2},
   doi          = {10.5281/zenodo.24704950},
   url          = {https://github.com/kqalea/spin2-master-birefringence},
   note         = {Concept DOI; resolves to the latest version}
