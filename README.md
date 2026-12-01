@@ -56,10 +56,13 @@ spin2-master-birefringence/
 │   ├── pr3_v5_fixedmask.log            # Planck PR3 on bit-identical PR4 masks & D_353 + ΔC_b^EB
 │   ├── mc200_v4.log                    # Suite A: N=200 calibration, jackknife scatter, 4-quarter ρ
 │   ├── mc_ebrho_v5.log                 # Suite A': first 60 Suite A realizations logging 143x217 ρ_EB(ℓ)
-│   └── mc_dust_v4.log                  # Suite B: N=20 Nside=1024 closed-loop dust-EB mean recovery
+│   ├── mc_dust_v4.log                  # Suite B: N=20 Nside=1024 closed-loop dust-EB mean recovery
+│   └── verification.txt                # Output of the self-contained grep in REPRODUCE.md §5
 ├── formal/                             # Auxiliary Lean 4.36 symbolic algebraic identity proofs
 ├── paper/                              # Manuscript PDF, LaTeX source, pure-LaTeX figures, and 72-bin EB spectrum
-├── .github/workflows/ci.yml            # Automated build + --self-test verification
+├── .github/workflows/ci.yml            # CI: build, --self-test, zero-crate check, snippet syntax
+├── .github/check_continuations.py       # CI: every multi-line command ends with a backslash
+├── .github/test_continuations.py        # CI: regression test for the checker above
 ├── CITATION.cff                        # Machine-readable citation metadata
 ├── LICENSE                             # MIT license (code)
 ├── LICENSE-CC-BY-4.0.txt               # CC BY 4.0 license (manuscript, figures, logs)

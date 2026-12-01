@@ -48,6 +48,9 @@ jobs:
           print("all shell snippets parse")
           PY
 
+      - name: The continuation checker itself must not be a no-op
+        run: python3 .github/test_continuations.py
+
       - name: Every line of every bash block must continue or terminate
         run: python3 .github/check_continuations.py REPRODUCE.md
 
