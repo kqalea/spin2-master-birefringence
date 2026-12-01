@@ -48,7 +48,12 @@ jobs:
           print("all shell snippets parse")
           PY
 
+      - name: Every line of every bash block must continue or terminate
+        run: python3 .github/check_continuations.py REPRODUCE.md
+
       - name: The verification grep in REPRODUCE.md must still match the logs
         run: |
-          grep -qE "自檢|非均勻雜訊修正" logs/pr4_v5.log
-          echo "verification grep still matches"
+          grep -nE "自檢|非均勻雜訊修正|D1 截斷對照|D1 16谱对照|全分析截断|Delta C_b|72-bin chi2/dof|e_min" \
+            logs/pr4_v5.log logs/pr3_v5_fixedmask.log > /tmp/v.txt
+          test -s /tmp/v.txt
+          echo "verification grep still matches ($(wc -l < /tmp/v.txt) lines)"

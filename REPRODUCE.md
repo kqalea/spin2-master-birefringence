@@ -126,7 +126,7 @@ CI does this automatically on every push (see `.github/workflows/ci.yml`).
 
 ---
 
-## 4. Paper-to-Log Traceability Table (`v5` / Release `v1.1.0`)
+## 4. Paper-to-Log Traceability Table (`v5` / Release `v1.1.1`)
 
 | Paper Table / Claim | Key Reported Values | Exact Log File & Search Key |
 | :--- | :--- | :--- |
@@ -142,13 +142,18 @@ CI does this automatically on every push (see `.github/workflows/ci.yml`).
 
 ---
 
-## 5. Self-Contained Verification Check (Runnable Directly on Archived Logs)
+## 5. Self-contained verification check (runs directly on the archived logs)
 
-Verify all key archived numbers immediately without external tools:
+Pull the key archived numbers straight out of the logs — no external tools, no data:
 
 ```bash
-grep -E "自檢|CV²|D1 截斷對照 l<=510|D1 16谱对照|全分析截断|Δ C_bEB|72-bin chi2/dof|e_min" 
- logs/pr4_v5.log logs/pr3_v5_fixedmask.log
+grep -nE "自檢|非均勻雜訊修正|D1 截斷對照|D1 16谱对照|全分析截断|Delta C_b|72-bin chi2/dof|e_min" logs/pr4_v5.log logs/pr3_v5_fixedmask.log | tee logs/verification.txt
 ```
 
+The resulting `logs/verification.txt` is committed to the repository, so this check is
+an **executed fact** rather than a claim. A CI step re-runs the same grep on every
+push to confirm the log strings have not drifted.
+
 ---
+
+*Reproduction guide version: v1.1.1*
