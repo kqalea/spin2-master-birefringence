@@ -3223,7 +3223,7 @@ fn run_module2_real_planck_pr4(
 
     if let (Some(rm), Some(rd), Some(rd4)) = (primary_m1_master12, primary_m1_dust12, primary_m1_dust4) {
         println!("\n==========================================================================================");
-        println!("[Phase 3.6.2 v2 最終摘要（M1: CO+PS, f_eff = {:.3}, l = {}..{}）]", masks[0].f_eff, l_min, l_max);
+        println!("[Final summary (M1: CO+PS, f_eff = {:.3}, l = {}..{})]", masks[0].f_eff, l_min, l_max);
         println!("==========================================================================================");
         println!("  1. MASTER 純跨頻 12 譜（無塵埃模型）：β_CMB = {:+.3}° ± {:.3}° ({:+.2}σ, p = {:.3e}, χ²/dof = {:.3}, dof = {})",
             rm.beta_deg, rm.sigma_beta_deg, rm.snr_beta, rm.p_beta, rm.chi2_red, rm.dof);
@@ -3336,7 +3336,7 @@ fn run_module3_mc_validation(
 ) {
     let t0 = Instant::now();
     println!("==========================================================================================");
-    println!("[模組 3 — v3] 四頻段端對端蒙地卡羅偏差、覆蓋率與共享 TOD (PR3/PR4) 相關係數 ρ 驗證");
+    println!("[Module 3] end-to-end four-band Monte Carlo bias, coverage, and shared-TOD correlation");
     println!("==========================================================================================");
 
     let l_max_sht = (l_max + delta_l).min((3 * nside_mc) / 2);

@@ -1,41 +1,29 @@
-name: CI
+name: Build & Self-Test
 
 on:
   push:
+    branches: [ main ]
   pull_request:
+    branches: [ main ]
 
 jobs:
-  build-and-self-test:
+  self-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Build (single file, no crates)
+      - name: Compile zero-dependency Rust engine
         run: rustc -O src/spin2_master_birefringence.rs -o spin2_master_birefringence
 
-      - name: Built-in gates (HEALPix bijection, Wigner-3j, MASTER W_L, blind EB)
+      - name: Run built-in HEALPix / Wigner-3j / C2-MASTER blind self-test
         run: ./spin2_master_birefringence --self-test
 
-      - name: Check that the engine has no external dependencies
+      - name: Verify zero external crates
         run: |
-          if grep -qE '^\s*(extern crate|use [a-z_]+::)' src/spin2_master_birefringence.rs; then
-            echo "External crate import found"; exit 1
+          # Every allowed import must be from the standard library.
+          bad=$(grep -nE '^\s*(extern crate|[[:space:]]*use [A-Za-z_][A-Za-z0-9_]*::)' \
+                src/spin2_master_birefringence.rs | grep -v 'use std::' || true)
+          if [ -n "$bad" ]; then
+            echo "Non-std import found:"; echo "$bad"; exit 1
           fi
-          echo "No external crates."
-
-  build-paper:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Compile LaTeX
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: paper/paper_1.tex
-
-      - name: Check for LaTeX errors
-        run: |
-          test -f paper/paper_1.pdf && echo "PDF built"
+          echo "zero external crates confirmed"

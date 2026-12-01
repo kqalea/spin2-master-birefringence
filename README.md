@@ -1,123 +1,32 @@
 # spin2-master-birefringence
 
+[![CI Self-Test](https://github.com/kqalea/spin2-master-birefringence/actions/workflows/ci.yml/badge.svg)](https://github.com/kqalea/spin2-master-birefringence/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24704950.svg)](https://doi.org/10.5281/zenodo.24704950)
 
-**A single-file, zero-dependency pipeline for cosmic birefringence, used here to
-quantify — not resolve — the foreground and instrumental-anchoring systematics that
-dominate the Planck β<sub>CMB</sub> measurement.**
+**Independent, single-file, zero-external-dependency Rust Spin-2 MASTER pipeline for cosmic birefringence in Planck PR4 and PR3: inhomogeneous scan-noise (CV²) covariance calibration, closed-loop validation, and foreground-anchoring systematics.**
 
-This repository contains everything needed to reproduce the results of:
-
-> *Independent Zero-Dependency Spin-2 MASTER Pipeline for Cosmic Birefringence in
-> Planck PR4 and PR3: Inhomogeneous-Noise Covariance, Closed-Loop Validation, and
-> Foreground-Anchoring Systematics*
->
-> (in preparation; arXiv link to follow)
+> **Paper status**: *In preparation* for *JCAP* / *RASTI* (preprint PDF archived in [`paper/paper_1.pdf`](paper/paper_1.pdf)).
+> **Not a new detection claim**: On public Planck Legacy Archive PR4 maps (`R4.00_full-ringhalf`), our unified 12-cross `MASTER+D1(l <= 510)` estimator yields **β<sub>CMB</sub> = +0.366° ± 0.168° (stat.) ± 0.610° (syst.)** (0.58σ total), demonstrating quantitatively that foreground-anchoring and mask systematics dominate Planck-only birefringence constraints.
 
 ---
 
-## What is here
+## Key Results (`v5` / Release `v1.1.0`)
 
-| Path | Contents |
-|---|---|
-| `src/spin2_master_birefringence.rs` | **The entire analysis engine — one Rust file, no external crates** |
-| `formal/` | Lean 4 proof of the generalized Minami–Komatsu cancellation (Mathlib only) |
-| `paper/paper_1.tex` | The manuscript |
-| `paper/figs/` | All three figures as pure pgfplots (no matplotlib) |
-| `logs/` | Complete run logs — every number in the paper traces here |
-| `REPRODUCE.md` | Step-by-step reproduction instructions |
+All numbers below are directly traceable to the archived execution logs in [`logs/`](logs/) (see [`REPRODUCE.md`](REPRODUCE.md) for the exact log-to-table index).
 
----
-
-## Quick start
-
-```bash
-# 1. Build (needs rustc >= 1.70; no cargo, no crates)
-rustc -O src/spin2_master_birefringence.rs -o spin2_master_birefringence
-
-# 2. Download the Planck maps (see REPRODUCE.md for the exact file list)
-#    ~16 GB from the Planck Legacy Archive
-
-# 3. Run the main analysis
-./spin2_master_birefringence \
-  --band 100GHz:9.66:data/HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-2.fits \
-  ... \
-  --nside 1024 --lmax 1490 | tee logs/pr4.log
-```
-
-**Full instructions, including the four commands that generate every number in the
-paper, are in [REPRODUCE.md](REPRODUCE.md).**
+| Quantity / Test | Result | Log Source |
+| :--- | :--- | :--- |
+| **Primary PR4 `M1` (`MASTER+D1`, ℓ ≤ 510, 12 cross)** | **β<sub>CMB</sub> = +0.366° ± 0.168° (stat.) ± 0.610° (syst.)** — 0.58σ total; χ²/dof = 0.939 | `logs/pr4_v5.log` |
+| **Alternative PR4 `M1` (`MASTER+D1`, full ℓ / no dust)** | +0.374° ± 0.167° ± 0.456° (0.77σ) / +0.371° ± 0.166° ± 0.635° (0.57σ) | `logs/pr4_v5.log` |
+| **Un-degenerated total rotation β(α=0) (PR4 vs. PR3)** | +0.277° ± 0.041° vs. +0.247° ± 0.054° (Δ = +0.030°, 0.60σ) | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` |
+| **Fixed-mask PR3 → PR4 shift (Δβ<sub>CMB</sub>)** | +0.548° (3.14σ, 95% ρ-CI 2.83σ–3.49σ, D₁[ℓ≤ 510]); +0.524° (no dust); **99.05%** along weakest 5× 5 Fisher eigenmode hatmathbfe_min | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` |
+| **Direct 143×217 GHz ΔC<sub>b</sub><sup>EB</sup> (PR4 − PR3, 72 bins)** | χ²/dof = 1.046 (+0.28σ) using MC-measured ρ<sub>EB</sub>(ℓ) ∈ [0.254, 0.671]; all 4 broad bins within ±1.34σ | `logs/pr3_v5_fixedmask.log`, `logs/mc_ebρ_v5.log` |
+| **Goodness-of-fit across all 8 PR4 & PR3 masks (`M1`–`M4`)** | χ²/dof in [0.936, 1.076] (every combination within ± 1.5σ of unity after per-mask CV² calibration) | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` |
+| **Suite A (N=200, N<sub>side</sub>=512, real `M1`/`M2` masks)** | Bias -0.027° ± 0.032° (-0.85σ); ⟨χ²/dof⟩ = 0.995–1.005; 68%/95% coverage 68.5–72.0% / 94.0–98.0%; ρ(β_CMB) = 0.592 [0.494, 0.676] | `logs/mc200_v4.log` |
+| **Suite B (N=20, N<sub>side</sub>=1024, injected A<sub>dust</sub> = +3.00°)** | No-dust bias -1.386° (-16.9σ) → D₁(ℓ≤ 510) de-biased -0.064° ± 0.185° (-0.35σ), recovered A<sub>dust</sub> = +2.78° ± 0.37° (-0.60σ) | `logs/mc_dust_v4.log` |
 
 ---
 
-## Design principles
+## Quick Start (Zero Dependencies, 0.3 s Built-In Self-Test)
 
-1. **Single file, zero dependencies.** No HEALPix, no healpy, no NaMaster, no cfitsio,
-   no numpy, no matplotlib. Spherical harmonics, the FITS reader, the mask
-   construction, and the likelihood are all implemented in the same file.
-2. **Every number is traceable.** The `logs/` directory contains the complete output
-   of every run; the paper's numbers can be matched line by line.
-3. **Nothing is tuned to pass.** Thresholds are never widened to obtain a detection.
-   Open issues are recorded rather than hidden.
-
----
-
-## Key results
-
-| Quantity | Value |
-|---|---|
-| **β<sub>CMB</sub>** (MASTER, unified D₁[ℓ≤510]) | **+0.366° ± 0.168° (stat.) ± 0.610° (syst.)** |
-| **Significance from zero** | **0.58σ** — *not a detection* |
-| β(α = 0) (degeneracy-free) | +0.247° ± 0.041° |
-| Δβ<sub>CMB</sub> (PR3 → PR4, identical masks) | +0.548° (2.8–3.5σ) |
-| Δβ(α = 0) (same masks) | +0.030° (0.60σ) |
-| χ²/dof, eight mask combinations | 0.936–1.076 (all < 1.5σ) |
-| MC calibration of ⟨χ²/dof⟩ | 0.995–1.005 (N = 200) |
-
-**What this paper does and does not claim.** It does **not** report a detection of
-cosmic birefringence: after a single, empirically anchored foreground budget the
-signal is 0.58σ from zero. What it does report is a **methodology** (exact MASTER
-covariance propagation, exact inhomogeneous-noise calibration) and an **audit**:
-with bit-identical masks and dust templates, the PR3→PR4 shift in β is 0.55°, while
-the α-free combination moves by only 0.03°. The PR3–PR4 difference is therefore
-almost entirely a foreground-anchoring effect, not a new measurement.
-
----
-
-## Formal verification
-
-```bash
-cd formal
-lake exe cache get   # fetch Mathlib oleans
-lake build
-```
-
-The Lean development imports **only** `Mathlib.Tactic`.
-
----
-
-## License
-
-This repository is **dual-licensed**; which license applies depends on the file.
-
-| Path | License | File |
-|---|---|---|
-| `src/` (the Rust engine) | **MIT** | [`LICENSE`](LICENSE) |
-| `formal/` (the Lean 4 development) | **MIT** | [`LICENSE`](LICENSE) |
-| `paper/` (manuscript, PDF, figures) | **CC BY 4.0** | [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) |
-| `logs/`, `README.md`, `REPRODUCE.md` | **CC BY 4.0** | [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) |
-
-In short: **use the code freely, cite the paper.**
-
-```
-MIT      — permissive; retain the copyright notice.
-CC BY 4.0 — share and adapt for any purpose with attribution.
-```
-
----
-
-## Data
-
-The Planck maps are public and are **not** redistributed here.
-See [REPRODUCE.md](REPRODUCE.md) for the exact filenames and the archive
-(Planck Legacy Archive, https://pla.esac.esa.int).
+Only `rustc` (Rust standard library, no Cargo crates, no `cfitsio`, no `healpy`, no `NaMaster`) is required:
