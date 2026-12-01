@@ -1,5 +1,7 @@
 # spin2-master-birefringence
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24704951.svg)](https://doi.org/10.5281/zenodo.24704951)
+
 **A single-file, zero-dependency analysis of cosmic birefringence that resolves the
 foreground/instrumental degeneracy with a spin-2 MASTER estimator.**
 
