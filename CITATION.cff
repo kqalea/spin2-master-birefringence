@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or archived logs, please cite the software and accompanying manuscript as below."
+message: "If you use this software or the archived logs, please cite the accompanying manuscript and this software archive (Concept DOI 10.5281/zenodo.24704950)."
 title: "Independent Zero-Dependency Spin-2 MASTER Pipeline for Cosmic Birefringence in Planck PR4 and PR3"
 type: software
 authors:

@@ -74,3 +74,16 @@ spin2-master-birefringence/
 * **Code**: MIT License ([`LICENSE`](LICENSE)). **Manuscript, figures, and logs**: CC BY 4.0 ([`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt)). See [`LICENSING.md`](LICENSING.md).
 * **Author**: Yen-Fu Chen (ORCID: [0009-0007-5349-6846](https://orcid.org/0009-0007-5349-6846), `dev@jecision.com`)
 * **Archival Concept DOI (always resolves to the latest version)**: [`10.5281/zenodo.24704950`](https://doi.org/10.5281/zenodo.24704950)
+
+```bibtex
+@software{chen_spin2_master_2026,
+  author       = {Chen, Yen-Fu},
+  title        = {Independent Zero-Dependency Spin-2 MASTER Pipeline for Cosmic
+                  Birefringence in Planck PR4 and PR3},
+  year         = {2026},
+  version      = {v1.1.0},
+  doi          = {10.5281/zenodo.24704950},
+  url          = {https://github.com/kqalea/spin2-master-birefringence},
+  note         = {Concept DOI; resolves to the latest version}
+}
+```

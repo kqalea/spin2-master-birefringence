@@ -135,7 +135,7 @@ CI does this automatically on every push (see `.github/workflows/ci.yml`).
 | **Table 2** (Suite A' N=60) | ρ<sub>wb</sub> = [0.671, 0.563, 0.415, 0.254] (first 60 Suite A realizations) | `logs/mc_ebrho_v5.log` (`143x217`) |
 | **Table 2** (Suite B N=20) | No dust -1.3855° (-16.89σ); D₁(ℓ ≤ 510) bias -0.0644° ± 0.1847° (-0.35σ), A<sub>dust</sub> = +2.780° ± 0.369° | `logs/mc_dust_v4.log` (`閉環恢復`) |
 | **Table 3** (PR4 & PR3 `M1`–`M4`) | Primary PR4 `M1` D₁(ℓ≤ 510): +0.366° ± 0.168° (χ²/dof = 0.939); all 8 masks χ²/dof in [0.936, 1.076] | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`表 2A`) |
-| **Table 4 & §4.2** (PR3--PR4 Audit) | Δβ<sub>CMB</sub> = +0.548° (3.14σ, D₁[ℓ≤ 510]); Δβ(α=0) = +0.030° (0.60σ); 72-bin ΔC<sub>b</sub><sup>EB</sup> χ²/dof = 1.046 (+0.28σ); cos²θ = 99.05% along hatmathbfe_min | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`Δ C_bEB`, `e_min`) |
+| **Table 4 & §4.2** (PR3--PR4 Audit) | Δβ<sub>CMB</sub> = +0.548° (3.14σ, D₁[ℓ≤ 510]); Δβ(α=0) = +0.030° (0.60σ); 72-bin ΔC<sub>b</sub><sup>EB</sup> χ²/dof = 1.046 (+0.28σ); cos²θ = 99.05% along ê<sub>min</sub> | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`Δ C_bEB`, `e_min`) |
 | **Table 5** (Truncation & Full ℓ≤ 510) | 5-point ℓ<sub>dust</sub> scan; full-analysis ℓ≤ 510 shift -0.075° (`M1`), -0.036° (`M4`) | `logs/pr4_v5.log` (`截断扫描`, `全分析截断`) |
 | **Table 6** (Leave-One-Band-Out) | PR4 Drop 353 = -0.683° ± 0.376° (-3.12σ [-3.29σ MC-cal]) | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`表 2B`) |
 | **Table 7** (Unified Systematic Budget) | σ_syst = ± 0.610° (D₁[ℓ≤ 510]), σ_tot = ± 0.633° (0.58σ) | Computed from Tables 3–5 & `logs/pr4_v5.log` |
