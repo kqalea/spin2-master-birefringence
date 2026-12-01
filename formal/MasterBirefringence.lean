@@ -1,6 +1,6 @@
 module
 
-public import MasterBirefringence.MasterBirefringence
+public import MasterBirefringence.MinamiKomatsu
 
 /-!
 # MasterBirefringence — Lean 4 formalisation
