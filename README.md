@@ -7,7 +7,7 @@ foreground/instrumental degeneracy with a spin-2 MASTER estimator.**
 
 This repository contains everything needed to reproduce the results of:
 
-> *Spin-2 MASTER birefringence: foreground-free $\beta$ from Planck PR4 and PR3*
+> *Spin-2 MASTER birefringence: foreground-free β from Planck PR4 and PR3*
 > (submitted to JCAP / RASTI; arXiv link to follow)
 
 ---
@@ -62,11 +62,11 @@ paper, are in [REPRODUCE.md](REPRODUCE.md).**
 
 | Quantity | Value |
 |---|---|
-| $\beta_{\rm CMB}$ (MASTER, 12 cross-spectra) | $+0.371^\circ \pm 0.166^\circ$ |
-| $\beta(\alpha=0)$ (degeneracy-free) | $+0.277^\circ \pm 0.040^\circ$ |
-| $\Delta\beta_{\rm CMB}$ (PR3 $\to$ PR4) | $+0.521^\circ$ (2.5–3.3$\sigma$) |
-| $\chi^2/{\rm dof}$, eight mask combinations | 0.936–1.076 (all $< 1.5\sigma$) |
-| MC calibration of $\langle\chi^2/{\rm dof}\rangle$ | 0.995–1.005 ($N=200$) |
+| β<sub>CMB</sub> (MASTER, 12 cross-spectra) | **+0.371° ± 0.166°** |
+| β(α = 0) (degeneracy-free) | **+0.277° ± 0.040°** |
+| Δβ<sub>CMB</sub> (PR3 → PR4) | +0.521° (2.5–3.3σ) |
+| χ²/dof, eight mask combinations | 0.936–1.076 (all < 1.5σ) |
+| MC calibration of ⟨χ²/dof⟩ | 0.995–1.005 (N = 200) |
 
 ---
 
