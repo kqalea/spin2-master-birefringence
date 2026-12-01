@@ -2,9 +2,8 @@
 /spin2_master_birefringence
 *.o
 
-# LaTeX intermediates
+# LaTeX intermediates (but NOT the run logs in logs/)
 *.aux
-*.log
 *.out
 *.toc
 *.synctex.gz
@@ -19,3 +18,4 @@ data/
 
 # OS noise
 .DS_Store
+paper/paper_1.log
