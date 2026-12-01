@@ -84,8 +84,21 @@ The Lean development imports **only** `Mathlib.Tactic`.
 
 ## License
 
-Code: MIT (see `LICENSE`).
-Manuscript and figures: CC BY 4.0 (see `LICENSE-TEXT`).
+This repository is **dual-licensed**; which license applies depends on the file.
+
+| Path | License | File |
+|---|---|---|
+| `src/` (the Rust engine) | **MIT** | [`LICENSE`](LICENSE) |
+| `formal/` (the Lean 4 development) | **MIT** | [`LICENSE`](LICENSE) |
+| `paper/` (manuscript, PDF, figures) | **CC BY 4.0** | [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) |
+| `logs/`, `README.md`, `REPRODUCE.md` | **CC BY 4.0** | [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) |
+
+In short: **use the code freely, cite the paper.**
+
+```
+MIT      — permissive; retain the copyright notice.
+CC BY 4.0 — share and adapt for any purpose with attribution.
+```
 
 ---
 
