@@ -86,7 +86,7 @@ We analyze the four polarized HFI frequency channels at 100, 143, 217, and 353~G
     \item \textbf{PR4 (\texttt{NPIPE} R4.00)}~\cite{PlanckPR4}: Bandpass-corrected full-mission ring-half splits, \path{HFI_SkyMap_{100,143,217,353}-BPassCorrected_2048_R4.00_full-ringhalf-{1,2}.fits}.
     \item \textbf{PR3 (2018 R3.01)}~\cite{PlanckPR3}: Half-mission splits, \path{HFI_SkyMap_{100,143,217,353-psb}_2048_R3.01_halfmission-{1,2}.fits}.
 \end{itemize}
-For theoretical lensed $\Lambda\mathrm{CDM}$ CMB polarization spectra $C_\ell^{EE,\mathrm{CMB}}$ and $C_\ell^{BB,\mathrm{CMB}}$, we adopt the standard Planck PR3 baseline best-fit lensed spectrum (the baseline Planck PR3 lensed spectrum; the exact filename is recorded in the repository's \texttt{REPRODUCE.md}).
+For theoretical lensed $\Lambda\mathrm{CDM}$ CMB polarization spectra $C_\ell^{EE,\mathrm{CMB}}$ and $C_\ell^{BB,\mathrm{CMB}}$, we adopt the standard Planck PR3 baseline best-fit lensed spectrum (exact filename in \texttt{REPRODUCE.md}).
 
 All FITS binary tables are parsed natively in Rust without \texttt{cfitsio}, verifying \texttt{NSIDE = 2048}, \texttt{ORDERING = NESTED}, \texttt{POLCCONV = COSMO}, and \texttt{TUNIT = K\_CMB} (scaled by $10^6$ to $\muK_{\mathrm{CMB}}$). Maps are geometrically downgraded in \texttt{NESTED} ordering from $N_{\mathrm{side}} = 2048$ to $N_{\mathrm{side}} = 1024$ and remapped to \texttt{RING} ordering. We adopt official HFI effective Gaussian beam FWHMs of $9.66'$ (100~GHz), $7.22'$ (143~GHz), $4.90'$ (217~GHz), and $4.92'$ (353~GHz), together with an isotropic pixel window approximation $\exp[-\frac{1}{2}\ell(\ell+1)\Omega_{\mathrm{pix}}/12]$.
 
@@ -296,7 +296,7 @@ Table~\ref{tab:mc_validation} validates four critical aspects of the pipeline:
 
 \subsection{Main Measurements and Calibrated Goodness-of-Fit Across All Eight Masks}
 
-Executing the identical binary with per-mask $\mathrm{CV}^2$ calibration on Planck PR4 ($413.0~\mathrm{s}$) and fixed-mask PR3 ($388.8~\mathrm{s}$) over $\ell \in [51, 1490]$ ($\Delta\ell = 20$) yields the complete measurement matrix in Table~\ref{tab:main_results}.
+Executing the identical binary with per-mask $\mathrm{CV}^2$ calibration on Planck PR4 ($413.0~\mathrm{s}$) and fixed-mask PR3 ($443.8~\mathrm{s}$) over $\ell \in [51, 1490]$ ($\Delta\ell = 20$) yields the complete measurement matrix in Table~\ref{tab:main_results}.
 
 \begin{table}[t]
 \centering
@@ -552,7 +552,7 @@ We have developed, Monte-Carlo calibrated, and applied to public Planck PR4 and 
 \end{enumerate}
 
 \paragraph{Reproducibility and Data Availability Statement.}
-The complete pipeline resides in a single zero-external-dependency Rust source file (\texttt{src/spin2\_master\_birefringence.rs}, compiled with \texttt{rustc -O}), completing a four-band, four-mask $N_{\mathrm{side}} = 1024$ analysis in $\approx 390\text{--}415~\mathrm{s}$, 200 $N_{\mathrm{side}} = 512$ realizations in $7{,}886~\mathrm{s}$, and 20 $N_{\mathrm{side}} = 1024$ dust-closure realizations in $2{,}976~\mathrm{s}$ on a single workstation. Complete source code, execution scripts, full numerical logs (\texttt{pr4\_v5.log}, \texttt{pr3\_v5\_fixedmask.log}, \texttt{mc200\_v4.log}, \texttt{mc\_ebrho\_v5.log}, \texttt{mc\_dust\_v4.log}), pure-\LaTeX{} figure scripts, and auxiliary Lean~4 proofs are publicly available immediately at \url{https://github.com/kqalea/spin2-master-birefringence} (release \texttt{v1.0.0}; persistent Zenodo archival DOI: \href{https://doi.org/10.5281/zenodo.24704951}{10.5281/zenodo.24704951}).
+The complete pipeline resides in a single zero-external-dependency Rust source file (\texttt{src/spin2\_master\_birefringence.rs}, compiled with \texttt{rustc -O}), completing a four-band, four-mask $N_{\mathrm{side}} = 1024$ analysis in $\approx 410\text{--}445~\mathrm{s}$, 200 $N_{\mathrm{side}} = 512$ realizations in $7{,}886~\mathrm{s}$, and 20 $N_{\mathrm{side}} = 1024$ dust-closure realizations in $2{,}976~\mathrm{s}$ on a single workstation. Complete source code, execution scripts, full numerical logs (\texttt{pr4\_v5.log}, \texttt{pr3\_v5\_fixedmask.log}, \texttt{mc200\_v4.log}, \texttt{mc\_ebrho\_v5.log}, \texttt{mc\_dust\_v4.log}), pure-\LaTeX{} figure scripts, and auxiliary Lean~4 proofs are publicly available immediately at \url{https://github.com/kqalea/spin2-master-birefringence} (release \texttt{v1.0.0}; persistent Zenodo archival DOI: \href{https://doi.org/10.5281/zenodo.24704951}{10.5281/zenodo.24704951}).
 
 % ============================================================================
 \appendix
