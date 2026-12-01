@@ -52,7 +52,7 @@ Download the following public files from the [ESA Planck Legacy Archive](https:/
 ./spin2_master_birefringence 
  --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt 
  --load-masks data/v4_masks 
- --mc-sim 60 --mc-nside 512 --mc-lmax 730 | tee logs/mc_ebρ_v5.log
+ --mc-sim 60 --mc-nside 512 --mc-lmax 730 | tee logs/mc_ebrho_v5.log
 ```
 
 ### Step 3: Fixed-Mask Planck PR3 Audit + Direct 143× 217 ΔC<sub>b</sub><sup>EB</sup> Comparison ( 444 s)
@@ -91,13 +91,13 @@ Download the following public files from the [ESA Planck Legacy Archive](https:/
 
 | Paper Table / Claim | Key Reported Values | Exact Log File & Search Key |
 | :--- | :--- | :--- |
-| **Table 1** (RMS & 8-mask CV²) | PR4 CV2 = 0.126–0.141; PR3 CV2 = 0.151–0.235 | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`CV²=`) |
+| **Table 1** (RMS & 8-mask CV²) | PR4 CV² = 0.126–0.141; PR3 CV² = 0.151–0.235 | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`CV²=`) |
 | **Table 2** (Suite A N=200) | Bias -0.0271° ± 0.0318° (-0.85σ); ⟨χ²/dof⟩ = 0.995–1.005; ρ(β_CMB) = 0.5923; Drop 353/217/16-vs-12 = 0.95× / 1.07× / 1.03×; M1-M2 = 1.55× | `logs/mc200_v4.log` (`表 3A`, `共享 TOD`) |
-| **Table 2** (Suite A' N=60) | ρ<sub>wb</sub> = [0.671, 0.563, 0.415, 0.254] (first 60 Suite A realizations) | `logs/mc_ebρ_v5.log` (`143x217`) |
-| **Table 2** (Suite B N=20) | No dust -1.3855° (-16.89σ); D₁(ℓ≤ 510) bias -0.0644° ± 0.1847° (-0.35σ), A<sub>dust</sub> = +2.780° ± 0.369° | `logs/mc_dust_v4.log` (`閉環恢復`) |
+| **Table 2** (Suite A' N=60) | ρ<sub>wb</sub> = [0.671, 0.563, 0.415, 0.254] (first 60 Suite A realizations) | `logs/mc_ebrho_v5.log` (`143x217`) |
+| **Table 2** (Suite B N=20) | No dust -1.3855° (-16.89σ); D₁(ℓ ≤ 510) bias -0.0644° ± 0.1847° (-0.35σ), A<sub>dust</sub> = +2.780° ± 0.369° | `logs/mc_dust_v4.log` (`閉環恢復`) |
 | **Table 3** (PR4 & PR3 `M1`–`M4`) | Primary PR4 `M1` D₁(ℓ≤ 510): +0.366° ± 0.168° (χ²/dof = 0.939); all 8 masks χ²/dof in [0.936, 1.076] | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`表 2A`) |
-| **Table 4 & §4.2** (PR3--PR4 Audit) | Deltaβ_CMB = +0.548° (3.14σ, D₁[ℓ≤ 510]); Deltaβ(α=0) = +0.030° (0.60σ); 72-bin ΔC<sub>b</sub><sup>EB</sup> χ²/dof = 1.046 (+0.28σ); cos2theta = 99.05% along hatmathbfe_min | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`Δ C_bEB`, `e_min`) |
-| **Table 5** (Truncation & Full ℓ≤ 510) | 5-point ℓ_dust scan; full-analysis ℓ≤ 510 shift -0.075° (`M1`), -0.036° (`M4`) | `logs/pr4_v5.log` (`截断扫描`, `全分析截断`) |
+| **Table 4 & §4.2** (PR3--PR4 Audit) | Δβ<sub>CMB</sub> = +0.548° (3.14σ, D₁[ℓ≤ 510]); Δβ(α=0) = +0.030° (0.60σ); 72-bin ΔC<sub>b</sub><sup>EB</sup> χ²/dof = 1.046 (+0.28σ); cos²θ = 99.05% along hatmathbfe_min | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`Δ C_bEB`, `e_min`) |
+| **Table 5** (Truncation & Full ℓ≤ 510) | 5-point ℓ<sub>dust</sub> scan; full-analysis ℓ≤ 510 shift -0.075° (`M1`), -0.036° (`M4`) | `logs/pr4_v5.log` (`截断扫描`, `全分析截断`) |
 | **Table 6** (Leave-One-Band-Out) | PR4 Drop 353 = -0.683° ± 0.376° (-3.12σ [-3.29σ MC-cal]) | `logs/pr4_v5.log`, `logs/pr3_v5_fixedmask.log` (`表 2B`) |
 | **Table 7** (Unified Systematic Budget) | σ_syst = ± 0.610° (D₁[ℓ≤ 510]), σ_tot = ± 0.633° (0.58σ) | Computed from Tables 3–5 & `logs/pr4_v5.log` |
 
