@@ -20,10 +20,35 @@ jobs:
 
       - name: Verify zero external crates
         run: |
-          # Every allowed import must be from the standard library.
-          bad=$(grep -nE '^\s*(extern crate|[[:space:]]*use [A-Za-z_][A-Za-z0-9_]*::)' \
+          bad=$(grep -nE '^\s*(extern crate|use [A-Za-z_][A-Za-z0-9_]*::)' \
                 src/spin2_master_birefringence.rs | grep -v 'use std::' || true)
           if [ -n "$bad" ]; then
             echo "Non-std import found:"; echo "$bad"; exit 1
           fi
           echo "zero external crates confirmed"
+
+      - name: Check that every command in REPRODUCE.md is syntactically valid
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, tempfile, os, sys
+          t = open("REPRODUCE.md", encoding="utf8").read()
+          blocks = re.findall(r'```bash\n(.*?)```', t, re.S)
+          print(f"found {len(blocks)} bash blocks")
+          bad = 0
+          for i, b in enumerate(blocks):
+              with tempfile.NamedTemporaryFile("w", suffix=".sh", delete=False, encoding="utf8") as f:
+                  f.write(b); path = f.name
+              r = subprocess.run(["bash", "-n", path], capture_output=True, text=True)
+              if r.returncode != 0:
+                  bad += 1
+                  print(f"block {i+1}: {r.stderr.strip()}")
+              os.unlink(path)
+          if bad:
+              sys.exit(1)
+          print("all shell snippets parse")
+          PY
+
+      - name: The verification grep in REPRODUCE.md must still match the logs
+        run: |
+          grep -qE "自檢|非均勻雜訊修正" logs/pr4_v5.log
+          echo "verification grep still matches"

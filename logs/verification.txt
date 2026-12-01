@@ -1,0 +1,42 @@
+logs/pr4_v5.log:6:  [自檢 1 PASS] HEALPix RING/NESTED 雙射與精確幾何降採樣 100% 位元對齊
+logs/pr4_v5.log:7:  [自檢 2 PASS] Spin-2 MASTER Wigner-3j 精確正交歸一誤差 = 6.66e-16 / 3.57e-13 / 0.00e0
+logs/pr4_v5.log:29:  [非均勻雜訊修正 CV²] eta_SN=[0.9997,0.9996,0.9996,0.9996] | CV²=[0.1259,0.1314,0.1313,0.1316]
+logs/pr4_v5.log:30:    [D1 截斷對照 l<=510] β_CMB = +0.366° ± 0.168° (+2.18σ) | A = -0.27° ± 1.32° | Δχ² = -0.05
+logs/pr4_v5.log:31:    [D1 16谱对照] full: beta=+0.272°±0.142° (A=+0.11°, chi2/dof=0.937) | l<=510: beta=+0.260°±0.143° (A=-0.65°, chi2/dof=0.937)
+logs/pr4_v5.log:33:    [全分析截断 l<=510 (dof=271)] 无尘埃: beta=+0.303°±0.195° (chi2/dof=0.914) | D1: beta=+0.291°±0.198° (A=-0.43°±1.32°, dchi2=-0.11)
+logs/pr4_v5.log:35:  [MASTER 自檢] M1: CO+PS (固定外載) | f_2=0.895, f_eff=0.903, W_L覆蓋=0.9991, max E→B=1.622%, <Xi^dec/Knox>=1.038x, Δχ²(D1/D4≥0)=-0.03/-5.05
+logs/pr4_v5.log:44:  [非均勻雜訊修正 CV²] eta_SN=[0.9998,0.9998,0.9997,0.9997] | CV²=[0.1294,0.1357,0.1355,0.1359]
+logs/pr4_v5.log:45:    [D1 截斷對照 l<=510] β_CMB = -0.048° ± 0.317° (-0.15σ) | A = +5.07° ± 1.65° | Δχ² = -8.72
+logs/pr4_v5.log:47:    [全分析截断 l<=510 (dof=271)] 无尘埃: beta=-0.862°±0.244° (chi2/dof=0.974) | D1: beta=-0.186°±0.380° (A=+4.23°±1.83°, dchi2=-5.56)
+logs/pr4_v5.log:48:  [MASTER 自檢] M2: Gal15+CO+PS(載) | f_2=0.793, f_eff=0.798, W_L覆蓋=0.9998, max E→B=1.436%, <Xi^dec/Knox>=1.052x, Δχ²(D1/D4≥0)=-7.49/-9.83
+logs/pr4_v5.log:57:  [非均勻雜訊修正 CV²] eta_SN=[1.0000,0.9999,0.9999,0.9999] | CV²=[0.1298,0.1363,0.1369,0.1369]
+logs/pr4_v5.log:58:    [D1 截斷對照 l<=510] β_CMB = +0.988° ± 0.526° (+1.88σ) | A = +9.22° ± 2.82° | Δχ² = -11.54
+logs/pr4_v5.log:60:    [全分析截断 l<=510 (dof=271)] 无尘埃: beta=-0.485°±0.369° (chi2/dof=0.942) | D1: beta=+1.334°±0.734° (A=+10.22°±3.58°, dchi2=-8.73)
+logs/pr4_v5.log:61:  [MASTER 自檢] M3: Gal30+CO+PS(載) | f_2=0.634, f_eff=0.640, W_L覆蓋=0.9998, max E→B=1.897%, <Xi^dec/Knox>=1.076x, Δχ²(D1/D4≥0)=-0.97/-13.21
+logs/pr4_v5.log:70:  [非均勻雜訊修正 CV²] eta_SN=[1.0002,1.0001,1.0001,1.0000] | CV²=[0.1344,0.1405,0.1407,0.1407]
+logs/pr4_v5.log:71:    [D1 截斷對照 l<=510] β_CMB = +0.331° ± 0.304° (+1.09σ) | A = +1.72° ± 1.63° | Δχ² = -1.22
+logs/pr4_v5.log:73:    [全分析截断 l<=510 (dof=271)] 无尘埃: beta=+0.227°±0.334° (chi2/dof=1.065) | D1: beta=+0.295°±0.340° (A=+1.63°±1.63°, dchi2=-1.07)
+logs/pr4_v5.log:74:  [MASTER 自檢] M4: 銀緯 |b|>20°(載) | f_2=0.607, f_eff=0.616, W_L覆蓋=1.0000, max E→B=0.930%, <Xi^dec/Knox>=1.057x, Δχ²(D1/D4≥0)=-3.42/-9.33
+logs/pr4_v5.log:102:  6. 5x5 Fisher 最弱特徵方向 e_min    ：lambda_min = 2.66e4 | e_min(beta,alpha_nu) = [+0.4625, -0.4650, -0.4443, -0.4326, -0.4305]
+logs/pr3_v5_fixedmask.log:6:  [自檢 1 PASS] HEALPix RING/NESTED 雙射與精確幾何降採樣 100% 位元對齊
+logs/pr3_v5_fixedmask.log:7:  [自檢 2 PASS] Spin-2 MASTER Wigner-3j 精確正交歸一誤差 = 6.66e-16 / 3.57e-13 / 0.00e0
+logs/pr3_v5_fixedmask.log:29:  [非均勻雜訊修正 CV²] eta_SN=[0.9996,0.9994,0.9994,0.9995] | CV²=[0.1513,0.1833,0.1829,0.2041]
+logs/pr3_v5_fixedmask.log:30:    [D1 截斷對照 l<=510] β_CMB = -0.182° ± 0.210° (-0.86σ) | A = -0.74° ± 1.34° | Δχ² = -0.32
+logs/pr3_v5_fixedmask.log:31:    [D1 16谱对照] full: beta=+0.022°±0.176° (A=-0.09°, chi2/dof=1.005) | l<=510: beta=+0.019°±0.177° (A=-0.17°, chi2/dof=1.005)
+logs/pr3_v5_fixedmask.log:33:    [全分析截断 l<=510 (dof=271)] 无尘埃: beta=-0.331°±0.230° (chi2/dof=1.088) | D1: beta=-0.378°±0.239° (A=-0.98°±1.36°, dchi2=-0.50)
+logs/pr3_v5_fixedmask.log:34:  [功率譜空間直測 Delta C_b^EB (143x217 GHz, PR4-PR3, 72 bins)]
+logs/pr3_v5_fixedmask.log:35:    72-bin chi2/dof = 0.742 (獨立) / 1.046 (含實測逐寬箱 rho=[0.671,0.563,0.415,0.254])
+logs/pr3_v5_fixedmask.log:40:  [MASTER 自檢] M1: CO+PS (固定外載) | f_2=0.895, f_eff=0.903, W_L覆蓋=0.9991, max E→B=1.622%, <Xi^dec/Knox>=1.038x, Δχ²(D1/D4≥0)=-0.65/-2.33
+logs/pr3_v5_fixedmask.log:49:  [非均勻雜訊修正 CV²] eta_SN=[0.9998,0.9997,0.9996,0.9997] | CV²=[0.1568,0.1912,0.1916,0.2165]
+logs/pr3_v5_fixedmask.log:50:    [D1 截斷對照 l<=510] β_CMB = -0.841° ± 0.409° (-2.06σ) | A = +2.14° ± 2.04° | Δχ² = -0.06
+logs/pr3_v5_fixedmask.log:52:    [全分析截断 l<=510 (dof=271)] 无尘埃: beta=-1.446°±0.294° (chi2/dof=1.102) | D1: beta=-1.405°±0.494° (A=+0.23°±2.30°, dchi2=-0.00)
+logs/pr3_v5_fixedmask.log:53:  [MASTER 自檢] M2: Gal15+CO+PS(載) | f_2=0.793, f_eff=0.798, W_L覆蓋=0.9998, max E→B=1.436%, <Xi^dec/Knox>=1.052x, Δχ²(D1/D4≥0)=-1.34/-4.27
+logs/pr3_v5_fixedmask.log:62:  [非均勻雜訊修正 CV²] eta_SN=[0.9999,0.9999,0.9998,0.9999] | CV²=[0.1615,0.1960,0.1987,0.2302]
+logs/pr3_v5_fixedmask.log:63:    [D1 截斷對照 l<=510] β_CMB = -0.178° ± 0.579° (-0.31σ) | A = +3.93° ± 3.29° | Δχ² = -0.57
+logs/pr3_v5_fixedmask.log:65:    [全分析截断 l<=510 (dof=271)] 无尘埃: beta=-0.869°±0.454° (chi2/dof=1.096) | D1: beta=-0.176°±0.814° (A=+4.20°±4.09°, dchi2=-1.07)
+logs/pr3_v5_fixedmask.log:66:  [MASTER 自檢] M3: Gal30+CO+PS(載) | f_2=0.634, f_eff=0.640, W_L覆蓋=0.9998, max E→B=1.897%, <Xi^dec/Knox>=1.076x, Δχ²(D1/D4≥0)=-0.67/-1.36
+logs/pr3_v5_fixedmask.log:75:  [非均勻雜訊修正 CV²] eta_SN=[1.0001,1.0000,0.9999,1.0000] | CV²=[0.1656,0.2014,0.2035,0.2352]
+logs/pr3_v5_fixedmask.log:76:    [D1 截斷對照 l<=510] β_CMB = -0.231° ± 0.366° (-0.63σ) | A = +0.21° ± 1.85° | Δχ² = -0.00
+logs/pr3_v5_fixedmask.log:78:    [全分析截断 l<=510 (dof=271)] 无尘埃: beta=-0.344°±0.405° (chi2/dof=1.141) | D1: beta=-0.336°±0.415° (A=+0.18°±1.86°, dchi2=-0.01)
+logs/pr3_v5_fixedmask.log:79:  [MASTER 自檢] M4: 銀緯 |b|>20°(載) | f_2=0.607, f_eff=0.616, W_L覆蓋=1.0000, max E→B=0.930%, <Xi^dec/Knox>=1.057x, Δχ²(D1/D4≥0)=+0.03/-7.60
+logs/pr3_v5_fixedmask.log:107:  6. 5x5 Fisher 最弱特徵方向 e_min    ：lambda_min = 1.81e4 | e_min(beta,alpha_nu) = [+0.4673, -0.4680, -0.4427, -0.4295, -0.4268]

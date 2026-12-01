@@ -15,75 +15,114 @@ Expected runtime: ≈ 0.3 s (also verified automatically on every push via `.git
 
 ---
 
-## 2. Public Planck Legacy Archive (PLA) Input Data
+## 2. Public Planck Legacy Archive (PLA) input data
 
-Download the following public files from the [ESA Planck Legacy Archive](https://pla.esac.esa.int) into `data/`:
+Download from the [ESA Planck Legacy Archive](https://pla.esac.esa.int) into `data/`.
 
-* **Planck PR4 (`NPIPE` R4.00 full-mission ring-half splits, 8 FITS files)**:
- * `data/HFI_SkyMap_100,143,217,353-BPassCorrected_2048_R4.00_full-ringhalf-1,2.fits`
-* **Planck PR3 (2018 R3.01 half-mission splits, 8 FITS files)**:
- * `data/HFI_SkyMap_100,143,217,353-psb_2048_R3.01_halfmission-1,2.fits`
-* **Planck PR3 Baseline Lensed LambdaCDM Theory Spectrum**:
- * `data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt`
+### PR4 — `NPIPE` R4.00, bandpass-corrected, full-mission ring halves
 
-*(Note: `data/pr4_eb_143x217.txt` — the 72-bin decoupled PR4 143×217 GHz EB bandpower file — is already included in this repository so readers can inspect the direct differential spectrum test without downloading the 16 GB FITS archive.)*
+| Band | File | FWHM |
+|---|---|---|
+| 100 GHz | `HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-1.fits` | 9.66' |
+| 100 GHz | `HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-2.fits` | 9.66' |
+| 143 GHz | `HFI_SkyMap_143-BPassCorrected_2048_R4.00_full-ringhalf-1.fits` | 7.22' |
+| 143 GHz | `HFI_SkyMap_143-BPassCorrected_2048_R4.00_full-ringhalf-2.fits` | 7.22' |
+| 217 GHz | `HFI_SkyMap_217-BPassCorrected_2048_R4.00_full-ringhalf-1.fits` | 4.90' |
+| 217 GHz | `HFI_SkyMap_217-BPassCorrected_2048_R4.00_full-ringhalf-2.fits` | 4.90' |
+| 353 GHz | `HFI_SkyMap_353-BPassCorrected_2048_R4.00_full-ringhalf-1.fits` | 4.92' |
+| 353 GHz | `HFI_SkyMap_353-BPassCorrected_2048_R4.00_full-ringhalf-2.fits` | 4.92' |
+
+### PR3 — 2018 R3.01, half-mission splits
+
+| Band | File |
+|---|---|
+| 100 GHz | `HFI_SkyMap_100_2048_R3.01_halfmission-1.fits`, `HFI_SkyMap_100_2048_R3.01_halfmission-2.fits` |
+| 143 GHz | `HFI_SkyMap_143_2048_R3.01_halfmission-1.fits`, `HFI_SkyMap_143_2048_R3.01_halfmission-2.fits` |
+| 217 GHz | `HFI_SkyMap_217_2048_R3.01_halfmission-1.fits`, `HFI_SkyMap_217_2048_R3.01_halfmission-2.fits` |
+| 353 GHz | `HFI_SkyMap_353-psb_2048_R3.01_halfmission-1.fits`, `HFI_SkyMap_353-psb_2048_R3.01_halfmission-2.fits` |
+
+**⚠️ PR3 353 GHz is `HFI_SkyMap_353-psb_2048_R3.01_halfmission-{1,2}.fits` — note the `-psb`; the other three bands have no suffix.**
+
+### Theory spectrum
+
+`COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt`
+
+**Total: 16 FITS files (~2 GB each) plus one theory file (204 KB).**
+
+**Note:** `data/pr4_eb_143x217.txt` — the 72-bin decoupled PR4 143x217 GHz EB bandpower file — is already included in this repository, so the direct differential-spectrum test can be inspected without downloading the 16 GB FITS archive.
 
 ---
 
-## 3. Full Reproduction Commands
+## 3. Full reproduction commands
 
-### Step 1: Planck PR4 (`M1`–`M4`, saves bit-identical masks, D_353, and 143× 217 EB spectrum; 413 s)
+Each command below is a single shell statement: the lines are joined by trailing
+backslashes, so the whole block can be pasted at once.
 
-```bash
-./spin2_master_birefringence 
- --band 100GHz:9.66:data/HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-2.fits 
- --band 143GHz:7.22:data/HFI_SkyMap_143-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_143-BPassCorrected_2048_R4.00_full-ringhalf-2.fits 
- --band 217GHz:4.90:data/HFI_SkyMap_217-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_217-BPassCorrected_2048_R4.00_full-ringhalf-2.fits 
- --band 353GHz:4.92:data/HFI_SkyMap_353-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_353-BPassCorrected_2048_R4.00_full-ringhalf-2.fits 
- --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt 
- --save-masks data/v4_masks 
- --save-eb data/pr4_eb_143x217.txt 
- --nside 1024 --lmax 1490 | tee logs/pr4_v5.log
-```
-
-### Step 2: Suite A′ — paired 143×217 ρ<sub>EB</sub>(ℓ) measurement (N = 60, the **first 60 Suite A realizations**; 42 min)
+### Step 1 — Planck PR4 (M1–M4, masks, D_353, 143x217 EB spectrum; ~413 s)
 
 ```bash
-./spin2_master_birefringence 
- --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt 
- --load-masks data/v4_masks 
- --mc-sim 60 --mc-nside 512 --mc-lmax 730 | tee logs/mc_ebrho_v5.log
+./spin2_master_birefringence \
+  --band 100GHz:9.66:data/HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_100-BPassCorrected_2048_R4.00_full-ringhalf-2.fits \
+  --band 143GHz:7.22:data/HFI_SkyMap_143-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_143-BPassCorrected_2048_R4.00_full-ringhalf-2.fits \
+  --band 217GHz:4.90:data/HFI_SkyMap_217-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_217-BPassCorrected_2048_R4.00_full-ringhalf-2.fits \
+  --band 353GHz:4.92:data/HFI_SkyMap_353-BPassCorrected_2048_R4.00_full-ringhalf-1.fits:data/HFI_SkyMap_353-BPassCorrected_2048_R4.00_full-ringhalf-2.fits \
+  --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt \
+  --save-masks data/v4_masks \
+  --save-eb data/pr4_eb_143x217.txt \
+  --nside 1024 --lmax 1490 > logs/pr4_v5.log 2>&1
 ```
 
-### Step 3: Fixed-Mask Planck PR3 Audit + Direct 143× 217 ΔC<sub>b</sub><sup>EB</sup> Comparison ( 444 s)
+### Step 2 — Planck PR3 on bit-identical PR4 masks (with the measured per-bin rho; ~444 s)
 
 ```bash
-./spin2_master_birefringence 
- --band 100GHz:9.66:data/HFI_SkyMap_100_2048_R3.01_halfmission-1.fits:data/HFI_SkyMap_100_2048_R3.01_halfmission-2.fits 
- --band 143GHz:7.22:data/HFI_SkyMap_143_2048_R3.01_halfmission-1.fits:data/HFI_SkyMap_143_2048_R3.01_halfmission-2.fits 
- --band 217GHz:4.90:data/HFI_SkyMap_217_2048_R3.01_halfmission-1.fits:data/HFI_SkyMap_217_2048_R3.01_halfmission-2.fits 
- --band 353GHz:4.92:data/HFI_SkyMap_353-psb_2048_R3.01_halfmission-1.fits:data/HFI_SkyMap_353-psb_2048_R3.01_halfmission-2.fits 
- --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt 
- --load-masks data/v4_masks --load-d353 data/v4_masks/d353.bin 
- --compare-eb data/pr4_eb_143x217.txt --eb-ρ 0.6706,0.5629,0.4152,0.2539 
- --nside 1024 --lmax 1490 | tee logs/pr3_v5_fixedmask.log
+./spin2_master_birefringence \
+  --band 100GHz:9.66:data/HFI_SkyMap_100_2048_R3.01_halfmission-1.fits:data/HFI_SkyMap_100_2048_R3.01_halfmission-2.fits \
+  --band 143GHz:7.22:data/HFI_SkyMap_143_2048_R3.01_halfmission-1.fits:data/HFI_SkyMap_143_2048_R3.01_halfmission-2.fits \
+  --band 217GHz:4.90:data/HFI_SkyMap_217_2048_R3.01_halfmission-1.fits:data/HFI_SkyMap_217_2048_R3.01_halfmission-2.fits \
+  --band 353GHz:4.92:data/HFI_SkyMap_353-psb_2048_R3.01_halfmission-1.fits:data/HFI_SkyMap_353-psb_2048_R3.01_halfmission-2.fits \
+  --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt \
+  --load-masks data/v4_masks --load-d353 data/v4_masks/d353.bin \
+  --compare-eb data/pr4_eb_143x217.txt \
+  --eb-rho 0.6706,0.5629,0.4152,0.2539 \
+  --nside 1024 --lmax 1490 > logs/pr3_v5_fixedmask.log 2>&1
 ```
 
-### Step 4: Suite A (N=200, 131 min) and Suite B (N=20, N<sub>side</sub>=1024, 50 min)
+### Step 3 — Suite A: N = 200 Monte Carlo calibration (~2.2 h)
 
 ```bash
-# Suite A: N=200 full calibration, jackknife scatter, and orthogonal 4-quarter PR3/PR4 correlation
-./spin2_master_birefringence 
- --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt 
- --load-masks data/v4_masks 
- --mc-sim 200 --mc-nside 512 --mc-lmax 730 | tee logs/mc200_v4.log
-
-# Suite B: N=20 full-resolution closed-loop dust-EB mean recovery (injected A<sub>dust</sub> = +3.00 deg)
-./spin2_master_birefringence 
- --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt 
- --load-masks data/v4_masks 
- --mc-sim 20 --mc-nside 1024 --mc-lmax 1490 --mc-dust-amp 3.0 | tee logs/mc_dust_v4.log
+./spin2_master_birefringence \
+  --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt \
+  --load-masks data/v4_masks \
+  --mc-sim 200 --mc-nside 512 --mc-lmax 730 \
+  > logs/mc200_v4.log 2>&1
 ```
+
+### Step 4 — Suite A': the first 60 Suite A realizations with 143x217 logging (~42 min)
+
+```bash
+./spin2_master_birefringence \
+  --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt \
+  --load-masks data/v4_masks \
+  --mc-sim 60 --mc-nside 512 --mc-lmax 730 \
+  > logs/mc_ebrho_v5.log 2>&1
+```
+
+### Step 5 — Suite B: closed-loop dust-EB injection (N = 20, N_side = 1024; ~50 min)
+
+```bash
+./spin2_master_birefringence \
+  --planck-theory data/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt \
+  --load-masks data/v4_masks \
+  --mc-sim 20 --mc-nside 1024 --mc-lmax 1490 --mc-dust-amp 3.0 \
+  > logs/mc_dust_v4.log 2>&1
+```
+
+**Total: about 4 h on a single 8-core machine.**
+
+### Sanity check of these snippets
+
+Copy any block above into a file and run `bash -n`; it must parse with zero errors.
+CI does this automatically on every push (see `.github/workflows/ci.yml`).
 
 ---
 
