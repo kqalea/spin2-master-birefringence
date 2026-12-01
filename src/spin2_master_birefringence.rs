@@ -1,5 +1,5 @@
 //! ============================================================================
-//! E8 普朗克晶格：Phase 3.6.2 Planck PR4/PR3 (NPIPE) 精確 MASTER 宇宙雙折射終極引擎 (v3)
+//! Spin-2 MASTER cosmic birefringence: Planck PR4/PR3 (NPIPE) exact MASTER engine
 //! ============================================================================
 //! 全零外部依賴單檔 Rust，開箱即編、無須外部遮罩檔：
 //!   rustc -O e8_phase3_6_2_pr4_birefringence.rs -o e8_phase3_6_2
@@ -2837,7 +2837,7 @@ fn run_module1_master_synthetic_validation() {
 
     let fwhms = [7.22_f64, 4.92_f64];
     let (mut cl_ee_th, mut cl_bb_th) = (vec![0.0; l_max + 1], vec![0.0; l_max + 1]);
-    let mut rng = SplitMix64(0xE8_0362_2026);
+    let mut rng = SplitMix64(0x5B12_0362_2026);
     let mut cmb_alm = PolAlm::new_zero(l_max);
     let mut dust_alm = PolAlm::new_zero(l_max);
 
@@ -3974,7 +3974,7 @@ fn parse_band_arg(s: &str) -> Result<BandSpec, String> {
 
 fn main() {
     let t_total = Instant::now();
-    println!("E8 普朗克晶格：Phase 3.6.2 v5 Planck PR4/PR3 精確 Spin-2 MASTER 宇宙雙折射引擎啟動\n");
+    println!("Spin-2 MASTER cosmic birefringence  --  Planck PR4 / PR3 (NPIPE) exact engine  [v5]\n");
 
     let args: Vec<String> = std::env::args().collect();
     let mut bands: Vec<BandSpec> = Vec::new();
@@ -3986,7 +3986,7 @@ fn main() {
     let mut mc_sim = 0usize;
     let mut mc_nside = 512usize;
     let mut mc_lmax = 0usize;
-    let mut mc_seed = 0xE8_2026_1130_u64;
+    let mut mc_seed = 0x5B12_2026_1130_u64;
     let mut save_masks_dir: Option<String> = None;
     let mut load_masks_dir: Option<String> = None;
     let mut load_d353_path: Option<String> = None;
