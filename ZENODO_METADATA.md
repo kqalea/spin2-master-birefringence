@@ -32,8 +32,22 @@ Remove the bare `kqalea` creator entry.
 
 ## Keywords
 
-```
-cosmic microwave background, cosmic birefringence, Planck PR4, NPIPE, spin-2 MASTER, spherical harmonics, foreground systematics, reproducibility, Rust, Lean 4
+The Zenodo keyword widget takes **one keyword at a time**: type it, press **Enter**,
+and it becomes a separate chip. Do **not** paste a comma- or semicolon-separated list.
+
+Enter these ten, one per line:
+
+```text
+cosmic microwave background
+cosmic birefringence
+Planck PR4
+NPIPE
+spin-2 MASTER
+spherical harmonics
+foreground systematics
+reproducibility
+Rust
+Lean 4
 ```
 
 ## Description — plain text, no HTML, no Markdown
