@@ -1,0 +1,32 @@
+{
+  "title": "Independent Zero-Dependency Spin-2 MASTER Pipeline for Cosmic Birefringence",
+  "description": "Archival release of a self-contained, zero-external-dependency Rust implementation of the MASTER (Monte Carlo Algorithm for the Separation of the cosmic microwave background into its components) pipeline for spin-2 cosmic birefringence, applied to Planck PR4/PR3.<br><br>CONTENTS: the analysis engines, complete unmodified execution logs, and the accompanying manuscript PDF.<br><br>HEADLINE RESULT: beta_CMB = +0.366 deg +- 0.168 deg (stat.) +- 0.610 deg (syst.), i.e. 0.58 sigma, with an independent foreground-systematics floor that supersedes the single-PR3 +0.198 deg figure quoted in earlier passes.<br><br>Code is MIT; manuscript, figures and logs are CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Chen, Yen-Fu",
+      "affiliation": "Jecision Co., Ltd.",
+      "orcid": "0009-0007-5349-6846"
+    }
+  ],
+  "keywords": [
+    "cosmic birefringence",
+    "CMB",
+    "MASTER algorithm",
+    "Planck",
+    "polarization",
+    "cosmology",
+    "Rust"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/kqalea/spin2-master-birefringence",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "communities": []
+}
