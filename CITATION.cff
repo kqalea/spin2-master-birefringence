@@ -11,8 +11,8 @@ authors:
 doi: "10.5281/zenodo.24704950"
 url: "https://github.com/kqalea/spin2-master-birefringence"
 repository-code: "https://github.com/kqalea/spin2-master-birefringence"
-version: "1.1.0"
-date-released: "2026-12-01"
+version: "1.2.0"
+date-released: "2026-12-03"
 license: MIT
 keywords:
   - cosmic microwave background

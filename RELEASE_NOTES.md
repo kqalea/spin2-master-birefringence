@@ -1,6 +1,6 @@
-## Paper 1 v1.1.2 — runnable reproduction commands
+## Paper 1 v1.2.0 — manuscript revision and validation fixes
 
-Complete pipeline, archived logs, and manuscript for the Spin-2 MASTER cosmic birefringence analysis of Planck PR4 and PR3.
+Complete pipeline, archived logs, and the revised manuscript for the Spin-2 MASTER cosmic birefringence analysis of Planck PR4 and PR3.
 
 > **This is not a detection claim.** The headline number is
 > **β_CMB = +0.366° ± 0.168° (stat.) ± 0.610° (syst.)**, i.e. **0.58σ from zero**.
@@ -9,20 +9,39 @@ Complete pipeline, archived logs, and manuscript for the Spin-2 MASTER cosmic bi
 
 ---
 
-### What changed in v1.1.2
+### What changed in v1.2.0
 
-Reproduction-artifact fixes only — **no scientific content changed**.
+The analysis engine (`src/`), the archived logs (`logs/`) and every scientific number are **unchanged** from v1.1.2. This release carries the revised manuscript plus the metadata, Lean and CI fixes around it.
 
-- **Every multi-line command in `REPRODUCE.md` now carries its trailing backslashes**, so each block can be pasted as a single shell statement. Previously the lines were split without continuations: pasting them ran the bare binary and then tried to execute `--band` as a command.
-- **`--eb-rho`** is spelled in ASCII (it was briefly written with a Greek ρ, which the parser does not accept).
-- **§2 now lists the 16 input files individually**, with the warning that PR3 353 GHz is `HFI_SkyMap_353-psb_...` while the other three bands have no suffix.
-- **The verification `grep` in §5 is a single pasteable line**, and its output — `logs/verification.txt` — is committed so the check is an executed fact rather than a claim.
-- **New CI step** (`.github/check_continuations.py`) that fails the build if a line of a bash block is followed by an option but does not end with a backslash. `bash -n` cannot catch this, because `--band 100GHz:...` on its own line is perfectly valid syntax.
-- Version strings bumped to `v1.1.2`; the manuscript's Data Availability statement now points at this release.
+**Manuscript — `paper/paper_1.tex`, recompiled 20-page PDF**
+
+Three reviewer-proof notes were added, each answering one objection a referee can be expected to raise:
+
+1. **Analysis window.** `ℓ_min = 51` sits above the NPIPE transfer-function roll-off (`ℓ ≲ 40`), so no measured `β` is divided by a suppressed response. The 12-cross combination uses only cross-frequency spectra and therefore removes the leading `ringhalf`-correlated noise term, with the residual 16-spectrum vs. 12-cross difference of `+0.106°` carried explicitly in the systematic budget. Parity-preserving isotropic pixel or beam smoothing cancels to first order in the Minami–Komatsu estimator, and truncating the whole analysis at `ℓ ≤ 510` shifts `β` by only `−0.075°` (`−0.72σ`).
+2. **Ecliptic scan modulation.** The modulation is concentrated at `L = 2, 4 ≪ Δℓ = 20`, so any cross-bin coupling is absorbed by the `Δℓ = 20` binning; the Suite A calibration gives `⟨χ²/dof⟩ = 1.000`, which verifies this directly instead of assuming it.
+3. **Sky-fraction budget term.** The `±0.518°` term is dominated by `M3`, whose own statistical error is `±0.526°` and which therefore cannot be separated from noise at its own precision. Excluding `M3`, the `M1`/`M2`/`M4` half-spread is `±0.207°`, giving a baseline systematic of `±0.383°` in quadrature with the other four terms. The headline keeps the conservative `±0.610°` envelope and quotes `±0.383°` explicitly, so the masking choice is visible and no statistical scatter is counted twice.
+
+Two LaTeX structural bugs were also fixed before submission: a doubled `\item \textbf{` in the fixed-mask findings list, and a missing opening parenthesis in the five-point `ℓ_dust` boundary scan. Neither changed a number.
+
+The Data Availability statement now points at release `v1.2.0`.
+
+**Lean 4 formalisation — package layout fixed**
+
+`formal/MasterBirefringence.lean` imported `MasterBirefringence.MasterBirefringence`, a module that no longer existed after the proof file was renamed. The proof now lives in `formal/MasterBirefringence/MinamiKomatsu.lean`, the entry module imports it, and `formal/lake-manifest.json` is committed so the Mathlib dependency set is pinned. The Lean package is **not** built by CI (the runner has no Lean toolchain); it remains the symbolic companion to the paper, not part of the numeric pipeline.
+
+**CI — the continuation checker can no longer silently become a no-op**
+
+The checker now keys on indentation rather than on "the next line starts with `--`", which missed a broken pipe continuation. `.github/test_continuations.py` is a regression guard that deliberately breaks a block and fails if the checker passes it; both run on every push.
+
+**Metadata and figure diagnostics**
+
+- `.zenodo.json` added, so future Zenodo records are deposited with title, description, creator/ORCID, keywords and licence already filled in.
+- The diagnostics behind Figs. 1–3 (`paper/figs/fig1_mask_diagnostics`, `fig2_mask_evolution`, `fig3_jackknife` — `.log` and `.pdf`) are now committed, so the figure numbers trace to archived output.
+- Version strings bumped to `v1.2.0` in the README, `CITATION.cff`, `REPRODUCE.md`, `ZENODO_METADATA.md` and the manuscript.
 
 ---
 
-### Headline results
+### Headline results (unchanged)
 
 | Quantity | Value |
 |---|---|
@@ -63,6 +82,7 @@ The full Planck PR4/PR3 chain is five commands totalling ~4 h — see
 | `paper/` | Manuscript source, compiled 20-page PDF, pure-pgfplots figures, and the 72-bin 143×217 GHz EB band power data |
 | `logs/` | Complete execution logs — every number in the paper traces to one of these files |
 | `REPRODUCE.md` | Step-by-step commands plus a paper-table → log-file traceability index |
+| `.zenodo.json` | Zenodo deposit metadata for this and future versions |
 
 ---
 

@@ -10,7 +10,7 @@
 
 ---
 
-## Key Results (`v5` / Release `v1.1.2`)
+## Key Results (`v5` / Release `v1.2.0`)
 
 All numbers below are directly traceable to the archived execution logs in [`logs/`](logs/) (see [`REPRODUCE.md`](REPRODUCE.md) for the exact log-to-table index).
 
@@ -63,6 +63,7 @@ spin2-master-birefringence/
 ├── .github/workflows/ci.yml            # CI: build, --self-test, zero-crate check, snippet syntax
 ├── .github/check_continuations.py       # CI: every multi-line command ends with a backslash
 ├── .github/test_continuations.py        # CI: regression test for the checker above
+├── .zenodo.json                        # Zenodo deposit metadata for this and future versions
 ├── CITATION.cff                        # Machine-readable citation metadata
 ├── LICENSE                             # MIT license (code)
 ├── LICENSE-CC-BY-4.0.txt               # CC BY 4.0 license (manuscript, figures, logs)
@@ -84,7 +85,7 @@ spin2-master-birefringence/
   title        = {Independent Zero-Dependency Spin-2 MASTER Pipeline for Cosmic
                   Birefringence in Planck PR4 and PR3},
   year         = {2026},
-  version      = {v1.1.2},
+  version      = {v1.2.0},
   doi          = {10.5281/zenodo.24704950},
   url          = {https://github.com/kqalea/spin2-master-birefringence},
   note         = {Concept DOI; resolves to the latest version}
