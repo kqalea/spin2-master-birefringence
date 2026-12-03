@@ -126,7 +126,7 @@ CI does this automatically on every push (see `.github/workflows/ci.yml`).
 
 ---
 
-## 4. Paper-to-Log Traceability Table (`v5` / Release `v1.2.0`)
+## 4. Paper-to-Log Traceability Table (`v5` / Release `v1.2.1`)
 
 | Paper Table / Claim | Key Reported Values | Exact Log File & Search Key |
 | :--- | :--- | :--- |
@@ -156,4 +156,4 @@ push to confirm the log strings have not drifted.
 
 ---
 
-*Reproduction guide version: v1.2.0*
+*Reproduction guide version: v1.2.1*
