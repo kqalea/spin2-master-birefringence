@@ -5,7 +5,7 @@
 
 **Independent, single-file, zero-external-dependency Rust Spin-2 MASTER pipeline for cosmic birefringence in Planck PR4 and PR3: inhomogeneous scan-noise (CV²) covariance calibration, closed-loop validation, and foreground-anchoring systematics.**
 
-> **Paper status**: *In preparation* for *JCAP* / *RASTI* (preprint PDF archived in [`paper/paper_1.pdf`](paper/paper_1.pdf)).  
+> **Paper status**: Preprint PDF archived in [paper/paper_1.pdf](paper/paper_1.pdf).  
 > **Not a new detection claim**: On public Planck Legacy Archive PR4 maps (`R4.00_full-ringhalf`), our unified 12-cross `MASTER+D1(l <= 510)` estimator yields **β<sub>CMB</sub> = +0.366° ± 0.168° (stat.) ± 0.610° (syst.)** (0.58σ total), demonstrating quantitatively that foreground-anchoring and mask systematics dominate Planck-only birefringence constraints.
 
 ---
