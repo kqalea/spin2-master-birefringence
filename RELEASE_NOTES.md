@@ -49,7 +49,7 @@ Version strings bumped to `v1.2.1` in the README, `CITATION.cff`, `REPRODUCE.md`
 |---|---|
 | **β_CMB** — unified 12-cross `MASTER+D1(ℓ ≤ 510)` | **+0.366° ± 0.168° (stat.) ± 0.610° (syst.)** |
 | **Significance from zero** | **0.58σ** — not a detection |
-| β(α = 0), degeneracy-free | +0.247° ± 0.041° |
+| β(α = 0), degeneracy-free | +0.277° ± 0.041° |
 | Δβ_CMB (PR3 → PR4, bit-identical masks) | +0.548° (2.8–3.5σ) |
 | Δβ(α = 0), same masks | +0.030° (0.60σ) |
 | χ²/dof, eight mask combinations | 0.936–1.076 (all within ±1.5σ) |
