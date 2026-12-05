@@ -26,9 +26,9 @@ Remove the bare `kqalea` creator entry.
 | Field | Value |
 |---|---|
 | Resource type | `Software` |
-| Publication date | `2026-12-03` |
+| Publication date | `2026-12-05` |
 | Language | `English` |
-| Version | `v1.2.1` |
+| Version | `v1.2.2` |
 
 ## Keywords
 

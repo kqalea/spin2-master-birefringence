@@ -1,3 +1,30 @@
+## Paper 1 v1.2.2 — Manuscript corrections and Lean 4 verification
+
+Patch release. The engines, the archived logs, every scientific number and the physics of the manuscript are unchanged from v1.2.1. This release applies the pre-submission manuscript corrections, corrects one value in the release-notes table below, and records the Lean 4 verification.
+
+> **This is not a detection claim.** The headline number is
+> **β_CMB = +0.366° ± 0.168° (stat.) ± 0.610° (syst.)**, i.e. **0.58σ from zero**.
+
+### Manuscript corrections
+
+- **§4.2 restored to exactly four findings.** The 16-spectrum vs 12-cross Monte Carlo mean moved to §4.1 (next to the +0.106° / 1.17σ discussion), the ρ_EB(b₃) extrapolation merged into the first finding, and the duplicated nested `\item` is gone.
+- **§4.3 grammar repaired.** The paragraph now reads "Both \texttt{M1} (...) and \texttt{M4} (...) are completely insensitive to the truncation threshold" — the missing subject and left bracket are restored, and the stray `\\` is removed.
+- **99.0% → 99.05% everywhere.** All four occurrences now match Eq. (11) and the README.
+- **Two reviewer-anticipation notes added.** §2.1/§5.1: NPIPE transfer function at ℓ ≲ 40, parity-preserving isotropic smoothing cancelling in the Minami–Komatsu estimator, and the ℓ ≤ 510 truncation shift of −0.075° (−0.72σ). §4.4: ecliptic scan modulation at L = 2, 4 absorbed by the Δℓ = 20 binning with ⟨χ²/dof⟩ = 1.000, plus the M1/M2/M4 half-spread baseline of ±0.383° next to the conservative ±0.610° envelope.
+- **Typography.** `\sloppy` clears the overfull boxes; `paper_1.pdf` rebuilds at 20 pages with 0 error / 0 overfull / 0 undefined reference.
+
+### Release-notes correction
+
+- The degeneracy-free β(α = 0) row now quotes the **PR4** value **+0.277° ± 0.041°** (it previously mixed the PR3 centre +0.247° with the PR4 error bar).
+
+### Lean 4 verification (unchanged proof files, re-checked)
+
+- `lake build`: Build completed successfully (6,374 jobs), **0 error / 0 warning**.
+- No `sorry`, `admit`, `axiom`, `native_decide`, `trustCompiler` or `ofReduceBool`.
+- `#print axioms` for all 13 theorems stays within `{propext, Classical.choice, Quot.sound}`.
+
+---
+
 ## Paper 1 v1.2.1 — Lean appendix path and verification record
 
 Patch release. The engines, the archived logs, every scientific number and the physics of the manuscript are unchanged from v1.2.0. This release fixes one stale file path in Appendix A and records the Lean 4 verification that backs the appendix's claims.
